@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Geo3D</title>
+
+<style>
+  body{
+    margin:0;
+    overflow:hidden;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  /* Panel principal */
+  #ui{
+    position:absolute;
+    top:15px;
+    left:15px;
+    width:280px;
+    max-height:92vh;
+    overflow-y:auto;
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+  }
+
+  h2{
+    margin-top:0;
+    text-align:center;
+  }
+
+  hr{
+    margin:15px 0;
+  }
+
+  input{
+    width:95%;
+    padding:5px;
+    margin-top:3px;
+    margin-bottom:6px;
+  }
+
+  button{
+    width:100%;
+    padding:8px;
+    margin-top:5px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+  }
+
+  .btnBlue{ background:#00aaff; color:white; }
+  .btnGreen{ background:#28a745; color:white; }
+  .btnRed{ background:#dc3545; color:white; }
+  .btnGray{ background:#6c757d; color:white; }
+
+  .filaInputs{
+    background:#f6f6f6;
+    padding:6px;
+    border-radius:6px;
+    margin-bottom:6px;
+  }
+</style>
+</head>
+
+<body>
+
+<div id="ui">
+
+  <h2>Geo3D</h2>
+
+  <b>Superficies z = f(x,y)</b>
+
+  <div id="inputs"></div>
+
+  <button class="btnGray" onclick="agregarInput()">+ Agregar función</button>
+
+  <button class="btnBlue" onclick="graficarTodo()">Graficar todo</button>
+  <button class="btnRed" onclick="limpiarTodo()">Limpiar escena</button>
+
+  <hr>
+
+  <b>Plano de corte general</b><br>
+  <small>ax + by + cz + d = 0</small>
+
+  <label>a</label>
+  <input id="aPlano" value="0">
+
+  <label>b</label>
+  <input id="bPlano" value="0">
+
+  <label>c</label>
+  <input id="cPlano" value="1">
+
+  <label>d</label>
+  <input id="dPlano" value="0">
+
+  <button class="btnGreen" onclick="aplicarPlanoUsuario()">Aplicar corte</button>
+  <button class="btnRed" onclick="quitarPlanos()">Quitar corte</button>
+
+</div>
+
+<!-- Import map -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.158/build/three.module.js"
+  }
+}
+</script>
+
+<script type="module" src="./main.js"></script>
+
+</body>
+</html>
